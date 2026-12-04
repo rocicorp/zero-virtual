@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@rocicorp/zero':
-        specifier: 1.12.0
-        version: 1.12.0(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
+        specifier: 1.13.0-canary.5
+        version: 1.13.0-canary.5(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
       '@testing-library/react':
         specifier: ^16.3.2
         version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -54,8 +54,8 @@ importers:
   demo/chat:
     dependencies:
       '@rocicorp/zero':
-        specifier: 1.12.0
-        version: 1.12.0(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
+        specifier: 1.13.0-canary.5
+        version: 1.13.0-canary.5(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
       '@rocicorp/zero-virtual':
         specifier: workspace:*
         version: link:../..
@@ -85,8 +85,8 @@ importers:
   demo/react:
     dependencies:
       '@rocicorp/zero':
-        specifier: 1.12.0
-        version: 1.12.0(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
+        specifier: 1.13.0-canary.5
+        version: 1.13.0-canary.5(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
       '@rocicorp/zero-virtual':
         specifier: workspace:*
         version: link:../..
@@ -125,8 +125,8 @@ importers:
   demo/shared:
     dependencies:
       '@rocicorp/zero':
-        specifier: 1.12.0
-        version: 1.12.0(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
+        specifier: 1.13.0-canary.5
+        version: 1.13.0-canary.5(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
       hono:
         specifier: ^4.12.9
         version: 4.12.9
@@ -147,8 +147,8 @@ importers:
   demo/solid:
     dependencies:
       '@rocicorp/zero':
-        specifier: 1.12.0
-        version: 1.12.0(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
+        specifier: 1.13.0-canary.5
+        version: 1.13.0-canary.5(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))
       '@rocicorp/zero-virtual':
         specifier: workspace:*
         version: link:../..
@@ -1435,13 +1435,13 @@ packages:
   '@rocicorp/logger@6.1.0':
     resolution: {integrity: sha512-4jOOwem9veRxl7uH15PsmT48PRd3OzM7n3umkO8WCMt8M929MJml4kfeqAcga8feZAfUb/+DRjsvl4ySgPWqYQ==}
 
-  '@rocicorp/zero-sqlite3@1.1.7':
-    resolution: {integrity: sha512-aLcgrhws7mlr7pbe7pD/QDie5u4dzOrrkzYZMLdd338nKrE6vqbvIY2hBPyOJ81BAY/aJzZXYpDMxNTMlPl86A==}
-    engines: {bun: '>=1.1.0', node: 22.x || 24.x}
+  '@rocicorp/zero-sqlite3@1.2.0':
+    resolution: {integrity: sha512-Drwcuc+hLJrKL7tBoAGTLsbB8cQ/oVs/JM3T4uhblFZPJQeV/nTl715AKzIMNfDMT8XzCldJb92+M9gitCww7g==}
+    engines: {node: 22.x || 24.x}
     hasBin: true
 
-  '@rocicorp/zero@1.12.0':
-    resolution: {integrity: sha512-ws7yDY2ZUEnin4ai8t5SH3+u+Rai1jPYi82JgTm7lRI/sF7v7Euaj3sbr5aPnpo6DvL4arh1RBoM/WI9bmJ9mA==}
+  '@rocicorp/zero@1.13.0-canary.5':
+    resolution: {integrity: sha512-G7cEw7yfTb4j5SI4oeAhJY/6k1hxNwOgsP0KICLrlkjvmrEtTyCgip+vgO7puB2NsCzXiFfdzKYjo5BCiMoTiw==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1763,10 +1763,6 @@ packages:
 
   aria-query@5.3.0:
     resolution: {integrity: sha512-b0P0sZPKtyu8HkeRAfCq0IfURZK+SuwMjY1UXGBU27wpAiTwQAIlq56IbIO+ytk/JjS1fMR14ee5WBBfKi5J6A==}
-
-  array-back@6.2.2:
-    resolution: {integrity: sha512-gUAZ7HPyb4SJczXAMUXMGAvI976JoK3qEx9v1FTmeYuJj0IBiaKttG1ydtGKdkfqWkIkouke7nG8ufGy77+Cvw==}
-    engines: {node: '>=12.17'}
 
   array-back@6.2.3:
     resolution: {integrity: sha512-SGDvmg6QTYiTxCBkYVmThcoa67uLl35pyzRHdpCGBOcqFy6BtwnphoFPk7LhJshD+Yk1Kt35WGWeZPTgwR4Fhw==}
@@ -2791,11 +2787,6 @@ packages:
     resolution: {integrity: sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==}
     hasBin: true
 
-  semver@7.7.4:
-    resolution: {integrity: sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -3125,6 +3116,18 @@ packages:
 
   ws@8.22.2:
     resolution: {integrity: sha512-/rEZ2ejown2N5gxVTHUu9bVVC7ttu0/Tgzf5hbTOixR3Fs7mbbXgn2DbdbcKgJOmpQMtrIUWivtYuVMnp/W/yA==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -4419,11 +4422,11 @@ snapshots:
 
   '@rocicorp/logger@6.1.0': {}
 
-  '@rocicorp/zero-sqlite3@1.1.7':
+  '@rocicorp/zero-sqlite3@1.2.0':
     dependencies:
       node-gyp-build: 4.8.4
 
-  '@rocicorp/zero@1.12.0(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))':
+  '@rocicorp/zero@1.13.0-canary.5(@opentelemetry/core@2.12.0(@opentelemetry/api@1.9.1))':
     dependencies:
       '@badrap/valita': 0.5.5
       '@databases/escape-identifier': 1.0.3
@@ -4445,7 +4448,7 @@ snapshots:
       '@postgresql-typed/oids': 0.2.0
       '@rocicorp/lock': 2.0.1
       '@rocicorp/logger': 6.1.0
-      '@rocicorp/zero-sqlite3': 1.1.7
+      '@rocicorp/zero-sqlite3': 1.2.0
       '@standard-schema/spec': 1.1.0
       '@types/basic-auth': 1.1.8
       '@types/ws': 8.18.1
@@ -4472,7 +4475,7 @@ snapshots:
       semver: 7.8.6
       url-pattern: 1.0.3
       urlpattern-polyfill: 10.1.0
-      ws: 8.22.2
+      ws: 8.23.1
     transitivePeerDependencies:
       - '@75lb/nature'
       - '@astrojs/compiler-rs'
@@ -4760,8 +4763,6 @@ snapshots:
     dependencies:
       dequal: 2.0.3
 
-  array-back@6.2.2: {}
-
   array-back@6.2.3: {}
 
   assertion-error@2.0.1: {}
@@ -4889,7 +4890,7 @@ snapshots:
 
   command-line-usage@7.0.4:
     dependencies:
-      array-back: 6.2.2
+      array-back: 6.2.3
       chalk-template: 0.4.0
       table-layout: 4.1.1
       typical: 7.3.0
@@ -4909,7 +4910,7 @@ snapshots:
       json-schema-typed: 7.0.3
       onetime: 5.1.2
       pkg-up: 3.1.0
-      semver: 7.7.4
+      semver: 7.8.6
 
   convert-source-map@2.0.0: {}
 
@@ -5072,7 +5073,7 @@ snapshots:
       process-warning: 5.1.1
       rfdc: 1.4.1
       secure-json-parse: 4.1.0
-      semver: 7.7.4
+      semver: 7.8.6
       toad-cache: 3.7.0
 
   fastq@1.20.1:
@@ -5794,8 +5795,6 @@ snapshots:
 
   semver@6.3.1: {}
 
-  semver@7.7.4: {}
-
   semver@7.8.6: {}
 
   seroval-plugins@1.5.4(seroval@1.5.4):
@@ -5892,7 +5891,7 @@ snapshots:
 
   table-layout@4.1.1:
     dependencies:
-      array-back: 6.2.2
+      array-back: 6.2.3
       wordwrapjs: 5.1.1
 
   thread-stream@4.0.0:
@@ -6051,6 +6050,8 @@ snapshots:
   ws@8.19.0: {}
 
   ws@8.22.2: {}
+
+  ws@8.23.1: {}
 
   xtend@4.0.2: {}
 
