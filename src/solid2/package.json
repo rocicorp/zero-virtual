@@ -1,0 +1,10 @@
+{
+  "name": "zero-virtual-solid2",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@rocicorp/zero": "1.12.0",
+    "solid-js": "^2.0.5"
+  }
+}

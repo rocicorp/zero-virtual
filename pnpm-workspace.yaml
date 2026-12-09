@@ -3,6 +3,7 @@ packages:
   - 'demo/react'
   - 'demo/shared'
   - 'demo/solid'
+  - 'src/solid2'
 
 onlyBuiltDependencies:
   - '@rocicorp/zero-sqlite3'

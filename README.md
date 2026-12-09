@@ -57,6 +57,8 @@ Features:
   `createHistoryScrollState`, `createStickToBottom`. Same options and
   snapshot shape as React, with accessors in the reactive slots (query
   functions are bound via `@rocicorp/zero/solid`).
+- **`@rocicorp/zero-virtual/solid2`** — the same bindings for Solid 2
+  (query functions are bound via `@rocicorp/zero/solid2`).
 - **`@rocicorp/zero-virtual/core`** — the framework- and library-agnostic
   `ZeroVirtualizer` the wrappers share. It has no dependency on
   `@rocicorp/zero` — the query types are opaque generics — so bindings can
@@ -271,6 +273,11 @@ The window scroller is `createZeroWindowVirtualizer`, scroll persistence is
 is `createStickToBottom(snapshot, options?)` where `snapshot` is the accessor
 returned by the virtualizer and `options` an accessor of the stick options. See
 [demo/solid/App.tsx](demo/solid/App.tsx) for all of them in one place.
+
+For Solid 2, import the same names from `@rocicorp/zero-virtual/solid2`. One
+difference: a row's `VirtualRow.row` follows the query's row, including edits
+made in place, but it is not the same object `useQuery` returned, so don't
+compare the two by identity.
 
 ### Element vs window scrolling
 
