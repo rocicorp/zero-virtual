@@ -32,10 +32,7 @@ export default defineConfig(({mode}) => {
     plugins: [solid(), apiPlugin],
     resolve: {
       alias: {
-        '@rocicorp/zero-virtual/solid': new URL(
-          '../../src/solid/index.ts',
-          import.meta.url,
-        ).pathname,
+        'demo-target': fileURLToPath(new URL('./target.ts', import.meta.url)),
       },
     },
     // Off the React demo's 5173 so both dev servers can run side by side.

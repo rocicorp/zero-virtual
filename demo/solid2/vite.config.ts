@@ -32,10 +32,7 @@ export default defineConfig(({mode}) => {
     plugins: [solid(), apiPlugin],
     resolve: {
       alias: {
-        '@rocicorp/zero-virtual/solid2': new URL(
-          '../../src/solid2/index.ts',
-          import.meta.url,
-        ).pathname,
+        'demo-target': fileURLToPath(new URL('./target.ts', import.meta.url)),
       },
     },
     // Off the other demos' ports so the dev servers can run side by side.

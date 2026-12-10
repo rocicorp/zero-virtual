@@ -1,12 +1,7 @@
 {
-  "extends": "../../tsconfig-shared.json",
-  "compilerOptions": {
-    "jsx": "preserve",
-    "jsxImportSource": "@solidjs/web",
-    "types": ["vite/client"],
-    "paths": {
-      "@rocicorp/zero-virtual/solid2": ["../../src/solid2/index.ts"]
-    }
-  },
-  "include": ["./*.tsx", "./*.ts", "./vite-env.d.ts"]
+  "references": [
+    {"path": "./tsconfig.app.json"},
+    {"path": "./tsconfig.node.json"}
+  ],
+  "files": []
 }

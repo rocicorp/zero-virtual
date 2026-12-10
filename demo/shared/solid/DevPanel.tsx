@@ -1,8 +1,8 @@
-import {createEffect, createSignal, For, Show} from 'solid-js';
+import {createMemo, createSignal, For, onCleanup, Show} from 'solid-js';
 import {AddControls} from './AddControls.tsx';
-import styles from '../shared/DevPanel.module.css';
-import {layoutChoices} from '../shared/layout.ts';
-import type {HeightMode} from '../shared/items.ts';
+import styles from '../DevPanel.module.css';
+import {layoutChoices} from '../layout.ts';
+import type {HeightMode} from '../items.ts';
 
 export function DevPanel(props: {
   getScrollElement: () => HTMLElement | null;
@@ -18,20 +18,10 @@ export function DevPanel(props: {
   onFollowChange: (v: string) => void;
 }) {
   const [open, setOpen] = createSignal(true);
-  const [st, setSt] = createSignal(0);
-
-  createEffect(open, isOpen => {
-    if (!isOpen) return;
-    const tick = () => {
-      const el = props.getScrollElement();
-      setSt(el ? Math.round(el.scrollTop) : 0);
-      raf = requestAnimationFrame(tick);
-    };
-    let raf = requestAnimationFrame(tick);
-    // Returned from the effect so closing the panel (effect re-run), not
-    // just unmount, stops the loop — otherwise each open/close leaks a chain.
-    return () => cancelAnimationFrame(raf);
-  });
+  // By value, not as `[value, label]` pairs: the choices are rebuilt on every
+  // layout change, and <For> keys by identity. Fresh pairs would recreate
+  // every option, and the select would fall back to its first one.
+  const layoutLabels = createMemo(() => new Map(layoutChoices(props.layout)));
 
   return (
     <Show
@@ -78,13 +68,10 @@ export function DevPanel(props: {
               value={props.layout}
               onChange={e => props.onLayoutChange(e.currentTarget.value)}
             >
-              {/* Keyed by value: the choices are rebuilt on every layout
-                change, and keying by identity would recreate each option. */}
-              <For
-                each={layoutChoices(props.layout)}
-                keyed={([value]) => value}
-              >
-                {choice => <option value={choice()[0]}>{choice()[1]}</option>}
+              <For each={[...layoutLabels().keys()]}>
+                {value => (
+                  <option value={value}>{layoutLabels().get(value)}</option>
+                )}
               </For>
             </select>
           </label>
@@ -94,7 +81,7 @@ export function DevPanel(props: {
         <div class={`${styles.section} ${styles.stats}`}>
           <div class={styles.statRow}>
             <span class={styles.statName}>scrollTop</span>
-            <span class={styles.statValue}>{st()}</span>
+            <ScrollTop getScrollElement={props.getScrollElement} />
           </div>
         </div>
 
@@ -126,4 +113,22 @@ export function DevPanel(props: {
       </div>
     </Show>
   );
+}
+
+/**
+ * The scroll position, polled every frame. A component of its own so the
+ * loop runs only while the panel is open: it is mounted with the panel and
+ * `onCleanup` stops it when the panel closes.
+ */
+function ScrollTop(props: {getScrollElement: () => HTMLElement | null}) {
+  const [scrollTop, setScrollTop] = createSignal(0);
+  const tick = () => {
+    const el = props.getScrollElement();
+    setScrollTop(el ? Math.round(el.scrollTop) : 0);
+    raf = requestAnimationFrame(tick);
+  };
+  let raf = requestAnimationFrame(tick);
+  onCleanup(() => cancelAnimationFrame(raf));
+
+  return <span class={styles.statValue}>{scrollTop()}</span>;
 }

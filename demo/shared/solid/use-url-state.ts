@@ -1,5 +1,5 @@
 import {createSignal, onCleanup} from 'solid-js';
-import {setUrlParams} from '../shared/url-params.ts';
+import {setUrlParams} from '../url-params.ts';
 
 /**
  * Like {@linkcode createUrlState}, for parameters a navigation sets together:

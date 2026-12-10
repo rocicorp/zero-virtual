@@ -2,7 +2,7 @@ import {ZeroProvider} from '@rocicorp/zero/solid2';
 import {render} from '@solidjs/web';
 import {mutators} from '../shared/mutators.ts';
 import {schema} from '../shared/schema.ts';
-import {App} from './App.tsx';
+import {App} from '../shared/solid/App.tsx';
 import '../shared/index.css';
 
 const userID = import.meta.env.VITE_PUBLIC_USER_ID ?? 'anon';

@@ -1,13 +1,10 @@
-import type {
-  AnchoringMode,
-  GetPageQueryOptions,
-} from '../../src/solid/index.ts';
+import type {AnchoringMode, GetPageQueryOptions} from 'demo-target';
 import {createMemo} from 'solid-js';
-import styles from '../shared/App.module.css';
-import {estimateFor, getPageQuery, type HeightMode} from '../shared/items.ts';
-import type {ItemStart, ListContextParams} from '../shared/queries.ts';
-import {layoutFromParams, paramsForLayout} from '../shared/layout.ts';
-import {setUrlParams} from '../shared/url-params.ts';
+import styles from '../App.module.css';
+import {estimateFor, getPageQuery, type HeightMode} from '../items.ts';
+import type {ItemStart, ListContextParams} from '../queries.ts';
+import {layoutFromParams, paramsForLayout} from '../layout.ts';
+import {setUrlParams} from '../url-params.ts';
 import {createUrlParams, createUrlState} from './use-url-state.ts';
 
 /**

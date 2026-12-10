@@ -1,4 +1,4 @@
-import styles from '../shared/App.module.css';
+import styles from '../App.module.css';
 
 type Props = {
   total: number | undefined;

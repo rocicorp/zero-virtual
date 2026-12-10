@@ -2,7 +2,20 @@
   "extends": "../../tsconfig-shared.json",
   "compilerOptions": {
     "jsx": "preserve",
-    "jsxImportSource": "@solidjs/web"
+    "jsxImportSource": "@solidjs/web",
+    // The shared demo sits outside this package, so its imports of Solid
+    // would not resolve to this package's version from there.
+    "paths": {
+      "demo-target": ["./target.ts"],
+      "solid-js": ["./node_modules/solid-js/types/index.d.ts"],
+      "@solidjs/web": ["./node_modules/@solidjs/web/types/index.d.ts"],
+      "@solidjs/web/jsx-runtime": ["./node_modules/@solidjs/web/types/jsx.d.ts"]
+    }
   },
-  "include": ["./*.tsx", "./*.ts"]
+  "include": [
+    "./*.tsx",
+    "./*.ts",
+    "../shared/solid/*.tsx",
+    "../shared/solid/*.ts"
+  ]
 }
