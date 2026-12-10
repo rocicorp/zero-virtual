@@ -4,5 +4,10 @@
     "outDir": "../dist/",
     "noEmit": false
   },
-  "include": ["./react/index.ts", "./solid/index.ts", "./core/index.ts"]
+  "include": [
+    "./react/index.ts",
+    "./solid/index.ts",
+    "./solid2/index.ts",
+    "./core/index.ts"
+  ]
 }

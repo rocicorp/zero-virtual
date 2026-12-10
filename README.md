@@ -57,6 +57,8 @@ Features:
   `createHistoryScrollState`, `createStickToBottom`. Same options and
   snapshot shape as React, with accessors in the reactive slots (query
   functions are bound via `@rocicorp/zero/solid`).
+- **`@rocicorp/zero-virtual/solid2`** — the same bindings for Solid 2
+  (query functions are bound via `@rocicorp/zero/solid2`).
 - **`@rocicorp/zero-virtual/core`** — the framework- and library-agnostic
   `ZeroVirtualizer` the wrappers share. It has no dependency on
   `@rocicorp/zero` — the query types are opaque generics — so bindings can
@@ -270,7 +272,14 @@ The window scroller is `createZeroWindowVirtualizer`, scroll persistence is
 `createHistoryScrollState` (returns `[Accessor, setter]`), and stick-to-bottom
 is `createStickToBottom(snapshot, options?)` where `snapshot` is the accessor
 returned by the virtualizer and `options` an accessor of the stick options. See
-[demo/solid/App.tsx](demo/solid/App.tsx) for all of them in one place.
+[demo/shared/solid/App.tsx](demo/shared/solid/App.tsx) for all of them in one
+place.
+
+For Solid 2, import the same names from `@rocicorp/zero-virtual/solid2` (the
+demo above runs on both: `demo/solid` and `demo/solid2` share its source). One
+difference: a row's `VirtualRow.row` follows the query's row, including edits
+made in place, but it is not the same object `useQuery` returned, so don't
+compare the two by identity.
 
 ### Element vs window scrolling
 
@@ -719,7 +728,7 @@ them: `scrollState` / `onScrollStateChange` accept any implementation, so you
 can persist the state through `history.replaceState`, `sessionStorage`, a
 router's location state, or anything else that survives navigation.
 
-For a complete working example including sorting, permalinks, and scroll-position persistence, see [demo/react/App.tsx](demo/react/App.tsx) — or its Solid twin, [demo/solid/App.tsx](demo/solid/App.tsx).
+For a complete working example including sorting, permalinks, and scroll-position persistence, see [demo/react/App.tsx](demo/react/App.tsx) — or its Solid twin, [demo/shared/solid/App.tsx](demo/shared/solid/App.tsx).
 
 ## Running the demo
 
@@ -729,9 +738,11 @@ First, install dependencies from the repo root:
 pnpm i
 ```
 
-The demo is split into four packages: the shared stack (postgres, zero-cache,
-API handlers) in `demo/shared`, and three front ends over it — `demo/react`,
-`demo/solid` and the [chat app](#chat-demo) in `demo/chat`.
+The demo is split into five packages: the shared stack (postgres, zero-cache,
+API handlers) in `demo/shared`, and four front ends over it — `demo/react`,
+`demo/solid`, `demo/solid2` (the same Solid demo, in `demo/shared/solid`, on
+Solid 1 and on Solid 2) and the
+[chat app](#chat-demo) in `demo/chat`.
 
 Run Docker:
 
@@ -758,6 +769,13 @@ or for the SolidJS demo (they can run side by side):
 
 ```sh
 cd demo/solid
+pnpm dev:ui
+```
+
+or for the Solid 2 demo, on port 5373:
+
+```sh
+cd demo/solid2
 pnpm dev:ui
 ```
 

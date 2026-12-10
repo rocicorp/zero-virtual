@@ -1,4 +1,4 @@
-import styles from '../shared/SortControls.module.css';
+import styles from '../SortControls.module.css';
 
 type Props = {
   sortField: 'created' | 'modified';

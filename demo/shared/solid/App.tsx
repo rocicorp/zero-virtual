@@ -4,9 +4,9 @@ import {
   createZeroVirtualizer,
   laneAttributes,
   masonryLayout,
-} from '../../src/solid/index.ts';
+} from 'demo-target';
 import {For, Show, createMemo} from 'solid-js';
-import styles from '../shared/App.module.css';
+import styles from '../App.module.css';
 import {DevPanel} from './DevPanel.tsx';
 import {ItemDetail} from './ItemDetail.tsx';
 import {ItemRow} from './ItemRow.tsx';
@@ -18,9 +18,9 @@ import {
   createGetPageQuery,
   createSortState,
 } from './list-shared.ts';
-import {getRowKey, getSingleQuery, toStartRow} from '../shared/items.ts';
-import {layoutValue} from '../shared/layout.ts';
-import type {ItemStart} from '../shared/queries.ts';
+import {getRowKey, getSingleQuery, toStartRow} from '../items.ts';
+import {layoutValue} from '../layout.ts';
+import type {ItemStart} from '../queries.ts';
 import {createHash} from './hash.ts';
 
 export function App() {
@@ -91,7 +91,7 @@ export function App() {
           onToggleSortField={toggleSortField}
           onToggleSortDirection={toggleSortDirection}
         />
-        <div ref={parentRef} class={styles.viewport}>
+        <div ref={el => (parentRef = el)} class={styles.viewport}>
           <Show
             when={!masonry()}
             fallback={

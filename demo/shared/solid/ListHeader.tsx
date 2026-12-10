@@ -1,4 +1,5 @@
-import styles from '../shared/App.module.css';
+import {title} from 'demo-target';
+import styles from '../App.module.css';
 import {ItemCount} from './ItemCount.tsx';
 import {SortControls} from './SortControls.tsx';
 
@@ -14,7 +15,7 @@ type Props = {
 export function ListHeader(props: Props) {
   return (
     <div class={styles.header}>
-      <h1 class={styles.heading}>Zero Virtual Demo (Solid)</h1>
+      <h1 class={styles.heading}>{title}</h1>
       <ItemCount total={props.total} estimatedTotal={props.estimatedTotal} />
       <div class={styles.headerSpacer} />
       <SortControls

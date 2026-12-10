@@ -1,7 +1,7 @@
-import {useQuery} from '@rocicorp/zero/solid';
+import {useQuery} from 'demo-target';
 import {Show} from 'solid-js';
-import styles from '../shared/ItemDetail.module.css';
-import {queries} from '../shared/queries.ts';
+import styles from '../ItemDetail.module.css';
+import {queries} from '../queries.ts';
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
   dateStyle: 'long',

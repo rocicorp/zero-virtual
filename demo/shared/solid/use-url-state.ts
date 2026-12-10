@@ -1,12 +1,13 @@
 import {createSignal, onCleanup} from 'solid-js';
-import {setUrlParams} from '../shared/url-params.ts';
+import {setUrlParams} from '../url-params.ts';
 
 /**
  * Like {@linkcode createUrlState}, for parameters a navigation sets together:
  * read as one value, so they change in one update rather than one at a time.
  */
 export function createUrlParams<T>(
-  read: (params: URLSearchParams) => T,
+  // Not a function: `createSignal` would take one as a derivation.
+  read: (params: URLSearchParams) => Exclude<T, Function>,
   equals: (a: T, b: T) => boolean,
 ): () => T {
   const get = () => read(new URLSearchParams(location.search));

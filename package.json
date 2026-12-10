@@ -31,6 +31,10 @@
       "types": "./dist/solid/index.d.ts",
       "import": "./dist/solid/index.js"
     },
+    "./solid2": {
+      "types": "./dist/solid2/index.d.ts",
+      "import": "./dist/solid2/index.js"
+    },
     "./core": {
       "types": "./dist/core/index.d.ts",
       "import": "./dist/core/index.js"
@@ -38,7 +42,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter demo-react dev:ui",
-    "check-types": "tsgo -p src/tsconfig.json && tsgo -p src/tsconfig.test.json && tsgo -p demo/react/tsconfig.app.json && tsgo -p demo/react/tsconfig.node.json && tsgo -p demo/react/e2e/tsconfig.json && tsgo -p demo/solid/tsconfig.app.json && tsgo -p demo/solid/tsconfig.node.json && tsgo -p demo/chat/tsconfig.app.json && tsgo -p demo/chat/tsconfig.node.json",
+    "check-types": "tsgo -p src/tsconfig.json && tsgo -p src/tsconfig.test.json && tsgo -p demo/react/tsconfig.app.json && tsgo -p demo/react/tsconfig.node.json && tsgo -p demo/react/e2e/tsconfig.json && tsgo -p demo/solid/tsconfig.app.json && tsgo -p demo/solid/tsconfig.node.json && tsgo -p demo/solid2/tsconfig.app.json && tsgo -p demo/solid2/tsconfig.node.json && tsgo -p demo/chat/tsconfig.app.json && tsgo -p demo/chat/tsconfig.node.json",
     "lint": "oxlint --type-aware",
     "check": "oxlint --type-aware --type-check",
     "fmt": "oxfmt",
@@ -68,7 +72,7 @@
     "@rocicorp/zero": "^1.7.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "solid-js": "^1.9.4"
+    "solid-js": "^1.9.4 || ^2.0.5"
   },
   "peerDependenciesMeta": {
     "@rocicorp/zero": {

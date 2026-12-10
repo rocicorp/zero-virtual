@@ -1,12 +1,8 @@
-import {rowAttributes, type VirtualRow} from '../../src/solid/index.ts';
+import {rowAttributes, type VirtualRow} from 'demo-target';
 import {Show} from 'solid-js';
-import styles from '../shared/App.module.css';
-import {
-  dateFormatter,
-  rowPresentation,
-  type HeightMode,
-} from '../shared/items.ts';
-import type {Item} from '../shared/schema.ts';
+import styles from '../App.module.css';
+import {dateFormatter, rowPresentation, type HeightMode} from '../items.ts';
+import type {Item} from '../schema.ts';
 
 // Reads props via accessors (no destructuring): `item` is a store node the
 // binding keeps stable per row key, so the same DOM node survives paging
@@ -46,7 +42,7 @@ export function ItemRow(props: {
           {...rowAttributes(props.item.index, props.item.key)}
           class={presentation().className}
           style={style()}
-          aria-selected={row().id === props.permalinkID || undefined}
+          aria-selected={row().id === props.permalinkID ? 'true' : undefined}
           href={`#${row().id}`}
         >
           <div class={styles.rowText}>

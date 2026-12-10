@@ -1,7 +1,7 @@
-import {useZero} from '@rocicorp/zero/solid';
-import styles from '../shared/DevPanel.module.css';
-import {mutators} from '../shared/mutators.ts';
-import type {Schema} from '../shared/schema.ts';
+import {useZero} from 'demo-target';
+import styles from '../DevPanel.module.css';
+import {mutators} from '../mutators.ts';
+import type {Schema} from '../schema.ts';
 
 const FAR_FUTURE = Date.parse('2100-01-01T00:00:00Z');
 const FAR_PAST = Date.parse('1900-01-01T00:00:00Z');
