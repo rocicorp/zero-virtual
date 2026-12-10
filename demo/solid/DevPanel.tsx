@@ -78,8 +78,15 @@ export function DevPanel(props: {
               value={props.layout}
               onChange={e => props.onLayoutChange(e.currentTarget.value)}
             >
+              {/* The choices are rebuilt on every layout change and <For>
+                keys by identity, so every option is recreated, after the
+                select's value was set. `selected` keeps the choice. */}
               <For each={layoutChoices(props.layout)}>
-                {([value, label]) => <option value={value}>{label}</option>}
+                {([value, label]) => (
+                  <option value={value} selected={value === props.layout}>
+                    {label}
+                  </option>
+                )}
               </For>
             </select>
           </label>
