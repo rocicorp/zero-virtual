@@ -16,3 +16,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@rocicorp/zero'
+  - '@rocicorp/lock@2.0.2'
